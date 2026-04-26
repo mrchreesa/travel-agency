@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Horizon Voyages Travel Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+            /* Offset for fixed header */
+        }
+
+        :root {
+            --primary-blue: #3a7ca5;
+            --secondary-blue: #2c6c96;
+            --light-blue: #edf6fc;
+            --accent-blue: #125688;
+            --dark-blue: #0d3c5f;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --bg-white: #ffffff;
+            --bg-light: #f7fbff;
+            --transition-slow: 0.7s;
+            --transition-med: 0.5s;
+            --transition-fast: 0.3s;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-heading {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--transition-med) ease,
+                transform var(--transition-med) ease;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .staggered-item {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .slide-up {
+            transform: translateY(50px);
+            opacity: 0;
+            transition: transform var(--transition-med) ease,
+                opacity var(--transition-med) ease;
+        }
+
+        .slide-up.in-view {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .slide-in-left {
+            transform: translateX(-50px);
+            opacity: 0;
+            transition: transform var(--transition-med) ease,
+                opacity var(--transition-med) ease;
+        }
+
+        .slide-in-left.in-view {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .slide-in-right {
+            transform: translateX(50px);
+            opacity: 0;
+            transition: transform var(--transition-med) ease,
+                opacity var(--transition-med) ease;
+        }
+
+        .slide-in-right.in-view {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .zoom-in {
+            transform: scale(0.8);
+            opacity: 0;
+            transition: transform var(--transition-med) ease,
+                opacity var(--transition-med) ease;
+        }
+
+        .zoom-in.in-view {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .slide {
+            transition: opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+            opacity: 0;
+            transform: scale(1.05);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .destination-card {
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-input-animation {
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+        }
+
+        .form-input-animation:focus {
+            transform: translateY(-2px);
+        }
+
+        .page-transition {
+            animation: fadeInPage 1s ease-out;
+        }
+
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .custom-shadow {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-primary {
+            color: var(--primary-blue);
+        }
+
+        .text-secondary {
+            color: var(--secondary-blue);
+        }
+
+        .text-accent {
+            color: var(--accent-blue);
+        }
+
+        .text-dark {
+            color: var(--text-dark);
+        }
+
+        .text-light {
+            color: var(--text-light);
+        }
+
+        .bg-primary {
+            background-color: var(--primary-blue);
+        }
+
+        .bg-secondary {
+            background-color: var(--secondary-blue);
+        }
+
+        .bg-light-blue {
+            background-color: var(--light-blue);
+        }
+
+        .bg-accent {
+            background-color: var(--accent-blue);
+        }
+
+        .bg-dark-blue {
+            background-color: var(--dark-blue);
+        }
+
+        .bg-white-custom {
+            background-color: var(--bg-white);
+        }
+
+        .bg-light-custom {
+            background-color: var(--bg-light);
+        }
+
+        .hover-bg-secondary:hover {
+            background-color: var(--secondary-blue);
+        }
+
+        .hover-bg-dark:hover {
+            background-color: var(--dark-blue);
+        }
+
+        .hover-text-primary:hover {
+            color: var(--primary-blue);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'primary-blue': '#3a7ca5',
+                        'secondary-blue': '#2c6c96',
+                        'light-blue': '#edf6fc',
+                        'accent-blue': '#125688',
+                        'dark-blue': '#0d3c5f',
+                        'text-dark': '#2c3e50'
+                    },
+                    backgroundColor: {
+                        'light-custom': '#f7fbff'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans antialiased text-text-dark bg-light-custom page-transition">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white bg-opacity-90 shadow-md">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-compass text-primary-blue text-3xl mr-2 rotate-12"></i>
+                    <div>
+                        <span class="text-2xl font-bold text-primary-blue">Horizon Voyages</span>
+                        <div class="text-xs text-accent-blue -mt-1 tracking-wider">PREMIUM TRAVEL AGENCY</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-text-dark hover:text-primary-blue z-50 transition duration-300">Home</a>
+                <a href="#destinations"
+                    class="text-text-dark hover:text-primary-blue transition z-50 duration-300">Destinations</a>
+                <a href="#experience"
+                    class="text-text-dark hover:text-primary-blue transition z-50 duration-300">Experience</a>
+                <a href="#contact"
+                    class="text-text-dark hover:text-primary-blue transition z-50 duration-300">Contact</a>
+                <button onclick="showQuickBooking()"
+                    class="bg-primary-blue text-white px-6 py-2 rounded-full hover:bg-secondary-blue transition duration-300 focus:outline-none transform hover:scale-105 cursor-pointer">
+                    Book Now
+                </button>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-text-dark hover:text-primary-blue focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden hidden bg-white px-6 py-4">
+            <a href="#home" class="block py-2 text-text-dark hover:text-primary-blue">Home</a>
+            <a href="#destinations" class="block py-2 text-text-dark hover:text-primary-blue">Destinations</a>
+            <a href="#experience" class="block py-2 text-text-dark hover:text-primary-blue">Experience</a>
+            <a href="#contact" class="block py-2 text-text-dark hover:text-primary-blue">Contact</a>
+            <button onclick="showQuickBooking()"
+                class="mt-3 w-full bg-primary-blue text-white px-6 py-2 rounded-full hover:bg-secondary-blue transition duration-300 focus:outline-none">
+                Book Now
+            </button>
+        </div>
+    </nav>
+
+    <section id="home" class="relative h-screen">
+        <div class="slideshow-container relative h-full overflow-hidden">
+            <div class="slide absolute inset-0 bg-cover bg-center" style="
+            background-image: url('https://images.unsplash.com/photo-1558005530-a7958896ec60?q=80&w=1920&auto=format&fit=crop');
+          "></div>
+            <div class="slide absolute inset-0 bg-cover bg-center" style="
+            background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1920&auto=format&fit=crop');
+          "></div>
+            <div class="slide absolute inset-0 bg-cover bg-center" style="
+            background-image: url('https://images.unsplash.com/photo-1526392060635-9d6019884377?q=80&w=1920&auto=format&fit=crop');
+          "></div>
+            <div class="slide absolute inset-0 bg-cover bg-center" style="
+            background-image: url('https://images.unsplash.com/photo-1520466809213-7b9a56adcd45?q=80&w=1920&auto=format&fit=crop');
+          "></div>
+        </div>
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center px-4">
+            <div class="text-center z-50">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 slide-up">
+                    Discover Your World
+                </h1>
+                <p class="text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto slide-up"
+                    style="transition-delay: 0.2s;">
+                    Embark on extraordinary journeys to breathtaking destinations around
+                    the globe.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4 slide-up"
+                    style="transition-delay: 0.4s;">
+                    <a href="#destinations"
+                        class="bg-primary-blue text-white px-8 py-3 rounded-full hover:bg-secondary-blue transition duration-300 focus:outline-none transform hover:scale-105 cursor-pointer">Explore
+                        Destinations</a>
+                    <a href="#contact"
+                        class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full hover:bg-white hover:text-primary-blue transition duration-300 focus:outline-none transform hover:scale-105 cursor-pointer">Contact
+                        Us</a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center space-x-3 z-50">
+            <button class="slideshow-dot w-3 h-3 rounded-full bg-white opacity-50 focus:outline-none"></button>
+            <button class="slideshow-dot w-3 h-3 rounded-full bg-white opacity-50 focus:outline-none"></button>
+            <button class="slideshow-dot w-3 h-3 rounded-full bg-white opacity-50 focus:outline-none"></button>
+            <button class="slideshow-dot w-3 h-3 rounded-full bg-white opacity-50 focus:outline-none"></button>
+            <button class="slideshow-dot w-3 h-3 rounded-full bg-white opacity-50 focus:outline-none"></button>
+        </div>
+    </section>
+
+    <section id="destinations" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">
+                    Popular Destinations
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Explore our handpicked selection of stunning locations that promise
+                    unforgettable experiences.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="destination-card bg-white rounded-xl overflow-hidden custom-shadow">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?q=80&w=1920&auto=format&fit=crop"
+                            alt="Santorini" class="w-full h-full object-cover" />
+                        <div
+                            class="absolute top-4 right-4 bg-primary-blue text-white text-sm font-semibold px-3 py-1 rounded-full">
+                            Most Popular
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">
+                            Santorini, Greece
+                        </h3>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-600 ml-2">5.0 (127 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            White-washed buildings, blue domes, and stunning sunsets over
+                            the Aegean Sea.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary-blue font-bold text-xl">$1,299</span>
+                            <button
+                                class="bg-primary-blue text-white px-4 py-2 rounded-lg hover:bg-secondary-blue transition duration-300 focus:outline-none cursor-pointer"
+                                onclick="viewDestination('santorini')">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="destination-card bg-white rounded-xl overflow-hidden custom-shadow">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=600&auto=format&fit=crop"
+                            alt="Kyoto" class="w-full h-full object-cover" />
+                        <div
+                            class="absolute top-4 right-4 bg-accent-blue text-white text-sm font-semibold px-3 py-1 rounded-full">
+                            Cultural
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">
+                            Kyoto, Japan
+                        </h3>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-600 ml-2">4.7 (98 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Ancient temples, beautiful gardens, and traditional Japanese
+                            culture.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary-blue font-bold text-xl">$1,549</span>
+                            <button
+                                class="bg-primary-blue text-white px-4 py-2 rounded-lg hover:bg-accent-blue transition duration-300 focus:outline-none cursor-pointer"
+                                onclick="viewDestination('kyoto')">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="destination-card bg-white rounded-xl overflow-hidden custom-shadow">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1558005530-a7958896ec60?q=80&w=600&auto=format&fit=crop"
+                            alt="Bali" class="w-full h-full object-cover" />
+                        <div
+                            class="absolute top-4 right-4 bg-accent-blue text-white text-sm font-semibold px-3 py-1 rounded-full">
+                            Exotic
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">
+                            Bali, Indonesia
+                        </h3>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-600 ml-2">4.9 (154 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Tropical paradise with lush rice terraces, ancient temples, and
+                            pristine beaches.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary-blue font-bold text-xl">$1,199</span>
+                            <button
+                                class="bg-primary-blue text-white px-4 py-2 rounded-lg hover:bg-accent-blue transition duration-300 focus:outline-none cursor-pointer"
+                                onclick="viewDestination('bali')">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <button
+                    class="bg-primary-blue text-white px-8 py-3 rounded-full hover:bg-secondary-blue transition duration-300 focus:outline-none transform hover:scale-105 cursor-pointer"
+                    onclick="viewAllDestinations()">
+                    View All Destinations
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-24 bg-light-blue">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">
+                    The Horizon Voyages Experience
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    We provide extraordinary travel experiences with personalized
+                    service and attention to every detail.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="bg-white rounded-xl p-8 custom-shadow">
+                    <div
+                        class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-6 mx-auto shadow-lg border-2 border-primary-blue">
+                        <i class="fas fa-map-marked-alt text-primary-blue text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3 text-center">
+                        Curated Destinations
+                    </h3>
+                    <p class="text-gray-600 text-center">
+                        We carefully select each location to ensure authentic and
+                        unforgettable experiences in the world's most breathtaking places.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 custom-shadow">
+                    <div
+                        class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-6 mx-auto shadow-lg border-2 border-primary-blue">
+                        <i class="fas fa-concierge-bell text-primary-blue text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3 text-center">
+                        Personalized Service
+                    </h3>
+                    <p class="text-gray-600 text-center">
+                        From planning to return, our team provides dedicated support,
+                        tailoring each journey to your preferences and desires.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 custom-shadow">
+                    <div
+                        class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-6 mx-auto shadow-lg border-2 border-primary-blue">
+                        <i class="fas fa-star text-primary-blue text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3 text-center">
+                        Luxury Accommodations
+                    </h3>
+                    <p class="text-gray-600 text-center">
+                        Stay in handpicked, premium accommodations that offer comfort,
+                        authenticity, and exceptional service.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-24">
+                <h3 class="text-3xl font-bold text-gray-800 mb-10 text-center">
+                    What Our Travelers Say
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl p-8 custom-shadow">
+                        <div class="flex text-yellow-400 mb-4">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 italic mb-6">
+                            "Our trip to Japan was absolutely perfect. The attention to
+                            detail, the accommodations, and the custom itinerary made it the
+                            trip of a lifetime. We can't wait to book our next adventure!"
+                        </p>
+                        <div class="flex items-center">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=60&auto=format&fit=crop"
+                                alt="John Peterson" class="w-12 h-12 rounded-full object-cover" />
+                            <div class="ml-4">
+                                <h4 class="font-bold text-gray-800">John Peterson</h4>
+                                <p class="text-gray-600 text-sm">Kyoto Cultural Tour</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-8 custom-shadow">
+                        <div class="flex text-yellow-400 mb-4">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 italic mb-6">
+                            "Adventure Explorer made our honeymoon in Santorini absolutely
+                            magical. From the sunset cruise to the private villa with
+                            incredible views, every moment was perfect. They thought of
+                            everything!"
+                        </p>
+                        <div class="flex items-center">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=60&auto=format&fit=crop"
+                                alt="Sarah Mitchell" class="w-12 h-12 rounded-full object-cover" />
+                            <div class="ml-4">
+                                <h4 class="font-bold text-gray-800">Sarah Mitchell</h4>
+                                <p class="text-gray-600 text-sm">Greek Islands Honeymoon</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-10">
+                <h3 class="text-2xl font-bold text-gray-800">Our Trusted Partners</h3>
+                <p class="text-gray-600 mt-2">We work with the best in the travel industry to provide exceptional
+                    experiences.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+                <!-- Partner logos designed with HTML/CSS -->
+                <div
+                    class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
+                    <div class="logo-booking">
+                        <span class="text-primary-blue font-bold text-xl">Booking</span>
+                        <span class="text-accent-blue font-bold text-xl">.com</span>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
+                    <div class="logo-airbnb">
+                        <div
+                            class="w-8 h-8 bg-pink-600 rounded-sm relative before:content-[''] before:absolute before:top-1 before:left-1 before:w-6 before:h-6 before:bg-white before:rounded-full">
+                        </div>
+                        <span class="text-pink-600 font-bold text-xl ml-2">airbnb</span>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
+                    <div class="logo-emirates">
+                        <span class="text-red-700 font-bold text-xl tracking-wider">EMIRATES</span>
+                        <div class="h-0.5 w-full bg-gradient-to-r from-red-700 via-red-500 to-red-700 mt-1"></div>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
+                    <div class="logo-tripadvisor flex items-center">
+                        <div class="flex items-center mr-1">
+                            <div class="w-4 h-4 bg-green-600 rounded-full mx-0.5 flex items-center justify-center">
+                                <div class="w-2 h-2 bg-white rounded-full"></div>
+                            </div>
+                            <div class="w-4 h-4 bg-green-600 rounded-full mx-0.5 flex items-center justify-center">
+                                <div class="w-2 h-2 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                        <span class="text-green-600 font-bold">TripAdvisor</span>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
+                    <div class="logo-marriott">
+                        <div class="w-8 h-12 relative">
+                            <div class="absolute h-full w-1 bg-primary-blue left-0"></div>
+                            <div class="absolute h-full w-1 bg-primary-blue left-3.5"></div>
+                            <div class="absolute h-full w-1 bg-primary-blue right-0"></div>
+                        </div>
+                        <span class="text-primary-blue font-bold text-lg ml-2">MARRIOTT</span>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
+                    <div class="logo-hertz">
+                        <div class="bg-yellow-500 px-2 py-1 rounded">
+                            <span class="text-black font-bold text-xl">HERTZ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row rounded-2xl overflow-hidden custom-shadow">
+                <div class="lg:w-2/5 bg-primary-blue text-white p-12">
+                    <h2 class="text-3xl font-bold mb-6">Contact Us</h2>
+                    <p class="mb-8">
+                        Ready to start your adventure? Get in touch with our travel
+                        experts to plan your perfect getaway.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="mr-4 mt-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Visit Us</h4>
+                                <p>
+                                    123 Adventure Street, Suite 400<br />Traveler's District, TX
+                                    75001
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="mr-4 mt-1">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Email Us</h4>
+                                <p>info@adventureexplorer.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="mr-4 mt-1">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Call Us</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h4 class="font-bold mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-40 transition duration-300 cursor-pointer">
+                                <i class="fab fa-facebook-f text-white"></i>
+                            </a>
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-40 transition duration-300 cursor-pointer">
+                                <i class="fab fa-instagram text-white"></i>
+                            </a>
+                            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-40 transition duration-300 cursor-pointer">
+                                <i class="fab fa-twitter text-white"></i>
+                            </a>
+                            <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-opacity-40 transition duration-300 cursor-pointer">
+                                <i class="fab fa-pinterest text-white"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class=" lg:w-3/5 p-4 md:p-12">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                        Send Us An Inquiry
+                    </h3>
+                    <form id="inquiry-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Your Name</label>
+                                <input type="text" id="name" name="name"
+                                    class="form-transition w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue"
+                                    required />
+                                <span class="error-message text-red-600 text-sm hidden">Please enter your name</span>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Your Email</label>
+                                <input type="email" id="email" name="email"
+                                    class="form-transition w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue"
+                                    required />
+                                <span class="error-message text-red-600 text-sm hidden">Please enter a valid
+                                    email</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                            <input type="tel" id="phone" name="phone"
+                                class="form-transition w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue" />
+                        </div>
+
+                        <div>
+                            <label for="destination" class="block text-gray-700 font-medium mb-2">Preferred
+                                Destination</label>
+                            <select id="destination" name="destination"
+                                class="form-transition w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue">
+                                <option value="">Select a destination</option>
+                                <option value="santorini">Santorini, Greece</option>
+                                <option value="kyoto">Kyoto, Japan</option>
+                                <option value="bali">Bali, Indonesia</option>
+                                <option value="machu-picchu">Machu Picchu, Peru</option>
+                                <option value="iceland">Iceland</option>
+                                <option value="other">Other (please specify)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="travel-date" class="block text-gray-700 font-medium mb-2">Approximate Travel
+                                Date</label>
+                            <input type="date" id="travel-date" name="travel-date"
+                                class="form-transition w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue" />
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Your Message</label>
+                            <textarea id="message" name="message" rows="4"
+                                class="form-transition w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue"
+                                required></textarea>
+                            <span class="error-message text-red-600 text-sm hidden">Please enter your message</span>
+                        </div>
+
+                        <div>
+                            <button type="submit" id="submit-btn"
+                                class="w-full bg-primary-blue text-white px-6 py-3 rounded-lg hover:bg-secondary-blue transition duration-300 focus:outline-none cursor-pointer">
+                                Send Inquiry
+                            </button>
+                            <div id="form-success" class="mt-4 p-4 bg-green-100 text-green-700 rounded-lg hidden">
+                                Thank you for your inquiry! Our travel experts will contact
+                                you soon.
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Horizon Voyages</h4>
+                    <p class="text-gray-400 mb-6">
+                        Creating extraordinary travel experiences since 2005. Let us help
+                        you discover the world's most beautiful destinations.
+                    </p>
+
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Destinations</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="#" onclick="showComingSoon('Europe'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">Europe</a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showComingSoon('Asia'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">Asia</a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showComingSoon('Africa'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">Africa</a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showComingSoon('North America'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">North America</a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showComingSoon('South America'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">South America</a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showComingSoon('Oceania'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">Oceania</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Travel Types</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="#" onclick="showComingSoon('Luxury Travel'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">Luxury Travel</a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showComingSoon('Adventure Travel'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">Adventure
+                                Travel</a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showComingSoon('Cultural Tours'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">Cultural
+                                Tours</a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showComingSoon('Beach Getaways'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">Beach
+                                Getaways</a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showComingSoon('Honeymoons'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">Honeymoons</a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showComingSoon('Family Vacations'); return false;"
+                                class="text-gray-400 hover:text-white transition duration-300">Family
+                                Vacations</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">
+                        Subscribe to our newsletter for the latest travel deals and
+                        updates.
+                    </p>
+                    <form id="newsletter-form" class="mb-4">
+                        <div class="flex">
+                            <input type="email" id="newsletter-email" placeholder="Your email address"
+                                class="px-4 py-2 rounded-l-lg w-full focus:outline-none text-gray-900" required />
+                            <button type="submit" id="newsletter-submit"
+                                class="bg-primary-blue text-white px-4 py-2 rounded-r-lg hover:bg-secondary-blue transition duration-300 focus:outline-none cursor-pointer">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div id="newsletter-success" class="mt-2 text-green-400 text-sm hidden">
+                            Thank you for subscribing to our newsletter!
+                        </div>
+                        <div id="newsletter-error" class="mt-2 text-red-400 text-sm hidden">
+                            Please enter a valid email address.
+                        </div>
+                    </form>
+                    <p class="text-gray-400 text-sm">
+                        By subscribing you agree to our
+                        <a href="#" onclick="showComingSoon('Privacy Policy'); return false;"
+                            class="text-blue-400 hover:text-white">Privacy Policy</a>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2025 Horizon Voyages. All rights reserved.
+                </p>
+                <div class="mt-4 md:mt-0">
+                    <a href="#" onclick="showComingSoon('Terms & Conditions'); return false;"
+                        class="text-gray-400 hover:text-white text-sm mx-3">Terms & Conditions</a>
+                    <a href="#" onclick="showComingSoon('Privacy Policy'); return false;"
+                        class="text-gray-400 hover:text-white text-sm mx-3">Privacy Policy</a>
+                    <a href="#" onclick="showComingSoon('Cookie Policy'); return false;"
+                        class="text-gray-400 hover:text-white text-sm mx-3">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top"
+        class="fixed bottom-8 right-8 bg-primary-blue text-white w-12 h-12 rounded-full flex items-center justify-center opacity-0 invisible transition-all duration-300 focus:outline-none z-50 cursor-pointer">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Destination Modal -->
+    <div id="destination-modal"
+        class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-[100] hidden">
+        <div class="bg-white rounded-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 id="modal-title" class="text-3xl font-bold text-gray-800"></h2>
+                    <button id="close-modal" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Booking Modal -->
+    <div id="quick-booking-modal"
+        class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-[100] hidden">
+        <div class="bg-white rounded-xl w-full max-w-2xl p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-gray-800">Quick Booking</h2>
+                <button onclick="closeQuickBooking()" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <form id="quick-booking-form" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="qb-name" class="block text-gray-700 font-medium mb-1">Your Name</label>
+                        <input type="text" id="qb-name" name="qb-name"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue"
+                            required />
+                    </div>
+                    <div>
+                        <label for="qb-email" class="block text-gray-700 font-medium mb-1">Your Email</label>
+                        <input type="email" id="qb-email" name="qb-email"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue"
+                            required />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="qb-destination" class="block text-gray-700 font-medium mb-1">Destination</label>
+                    <select id="qb-destination" name="qb-destination"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue"
+                        required>
+                        <option value="">Select a destination</option>
+                        <option value="santorini">Santorini, Greece</option>
+                        <option value="kyoto">Kyoto, Japan</option>
+                        <option value="bali">Bali, Indonesia</option>
+                        <option value="machu-picchu">Machu Picchu, Peru</option>
+                        <option value="iceland">Iceland</option>
+                        <option value="other">Other (please specify)</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="qb-travelers" class="block text-gray-700 font-medium mb-1">Number of
+                            Travelers</label>
+                        <input type="number" id="qb-travelers" name="qb-travelers" min="1" value="2"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue"
+                            required />
+                    </div>
+                    <div>
+                        <label for="qb-date" class="block text-gray-700 font-medium mb-1">Preferred Travel
+                            Date</label>
+                        <input type="date" id="qb-date" name="qb-date"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue"
+                            required />
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="button" onclick="submitQuickBooking()"
+                        class="w-full bg-primary-blue text-white px-6 py-3 rounded-lg hover:bg-secondary-blue transition duration-300 focus:outline-none">
+                        Submit Booking Request
+                    </button>
+                </div>
+            </form>
+
+            <div id="qb-success" class="py-8 text-center hidden">
+                <i class="fas fa-check-circle text-green-500 text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Booking Request Received!</h3>
+                <p class="text-gray-600 mb-6">Thank you for your booking request. Our travel experts will contact you
+                    within 24 hours.</p>
+                <button onclick="closeQuickBooking()"
+                    class="bg-primary-blue text-white px-6 py-2 rounded-lg hover:bg-secondary-blue transition duration-300 focus:outline-none">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function viewDestination(destination) {
+            const modal = document.getElementById("destination-modal");
+            const modalTitle = document.getElementById("modal-title");
+            const modalContent = document.getElementById("modal-content");
+
+            // Destination data
+            const destinations = {
+                santorini: {
+                    title: "Santorini, Greece",
+                    images: [
+                        "https://images.unsplash.com/photo-1526392060635-9d6019884377?q=80&w=1920&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=800&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?q=80&w=800&auto=format&fit=crop"
+                    ],
+                    description: "Santorini is one of the Cyclades islands in the Aegean Sea. It was devastated by a volcanic eruption in the 16th century BC, forever shaping its rugged landscape. The whitewashed, cubiform houses of its two principal towns, Fira and Oia, cling to cliffs above an underwater caldera (crater). They overlook the sea, small islands to the west and beaches made up of black, red and white lava pebbles.",
+                    highlights: [
+                        "Watch the sunset from Oia",
+                        "Visit the black sand beaches of Perissa",
+                        "Explore the ancient ruins of Akrotiri",
+                        "Enjoy a wine tasting tour",
+                        "Take a boat tour of the caldera"
+                    ],
+                    price: "$1,299",
+                    duration: "7 days",
+                    includes: ["Accommodation", "Daily breakfast", "Airport transfers", "Guided tours", "Sunset cruise"]
+                },
+                kyoto: {
+                    title: "Kyoto, Japan",
+                    images: [
+                        "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=600&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?q=80&w=800&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1528360983277-13d401cdc186?q=80&w=800&auto=format&fit=crop"
+                    ],
+                    description: "Kyoto, once the capital of Japan, is a city on the island of Honshu. It's famous for its numerous classical Buddhist temples, as well as gardens, imperial palaces, Shinto shrines and traditional wooden houses. It's also known for formal traditions such as kaiseki dining, consisting of multiple courses of precise dishes, and geisha, female entertainers often found in the Gion district.",
+                    highlights: [
+                        "Visit Fushimi Inari Shrine with its thousands of torii gates",
+                        "Explore the bamboo groves of Arashiyama",
+                        "Experience a traditional tea ceremony",
+                        "See the golden pavilion of Kinkaku-ji",
+                        "Walk through the historic Gion district"
+                    ],
+                    price: "$1,549",
+                    duration: "9 days",
+                    includes: ["Accommodation", "Daily breakfast", "Airport transfers", "Guided cultural tours", "Tea ceremony experience"]
+                },
+                bali: {
+                    title: "Bali, Indonesia",
+                    images: [
+                        "https://images.unsplash.com/photo-1558005530-a7958896ec60?q=80&w=600&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=800&auto=format&fit=crop",
+                        "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?q=80&w=800&auto=format&fit=crop"
+                    ],
+                    description: "Bali is an Indonesian island known for its forested volcanic mountains, iconic rice paddies, beaches and coral reefs. The island is home to religious sites such as cliffside Uluwatu Temple. To the south, the beachside city of Kuta has lively bars, while Seminyak, Sanur and Nusa Dua are popular resort towns. The island is also known for its yoga and meditation retreats.",
+                    highlights: [
+                        "Visit the sacred monkey forest sanctuary",
+                        "Explore the terraced rice fields of Tegallalang",
+                        "Discover the temples of Uluwatu and Tanah Lot",
+                        "Experience a traditional Balinese massage",
+                        "Take a cooking class to learn local cuisine"
+                    ],
+                    price: "$1,199",
+                    duration: "8 days",
+                    includes: ["Accommodation", "Daily breakfast", "Airport transfers", "Temple tours", "Spa treatment"]
+                }
+            };
+
+            // If destination exists in our data
+            if (destinations[destination]) {
+                const destData = destinations[destination];
+
+                // Set modal title
+                modalTitle.textContent = destData.title;
+
+                // Build modal content
+                let content = `
+                    <div class="mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${destData.images.map(img =>
+                    `<div class="aspect-video rounded-lg overflow-hidden">
+                                    <img src="${img}" alt="${destData.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                                </div>`
+                ).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700 mb-4">${destData.description}</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Highlights</h3>
+                            <ul class="space-y-2">
+                                ${destData.highlights.map(highlight =>
+                    `<li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>${highlight}</span>
+                                    </li>`
+                ).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Trip Details</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center">
+                                    <i class="fas fa-tag text-primary-blue w-6"></i>
+                                    <span class="font-bold mr-2">Price:</span> ${destData.price} per person
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-clock text-primary-blue w-6"></i>
+                                    <span class="font-bold mr-2">Duration:</span> ${destData.duration}
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-list-check text-primary-blue w-6 mt-1"></i>
+                                    <div>
+                                        <span class="font-bold mr-2">Includes:</span>
+                                        <ul class="mt-1 ml-2">
+                                            ${destData.includes.map(item =>
+                    `<li>• ${item}</li>`
+                ).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <button onclick="bookTrip(this)" class="bg-primary-blue text-white px-8 py-3 rounded-full hover:bg-secondary-blue transition duration-300 focus:outline-none">
+                            Book This Trip
+                        </button>
+                    </div>
+                `;
+
+                modalContent.innerHTML = content;
+
+                // Show modal with animation
+                modal.classList.remove("hidden");
+                document.body.style.overflow = "hidden"; // Prevent scrolling when modal is open
+            }
+        }
+
+        // Close modal function
+        document.getElementById("close-modal").addEventListener("click", () => {
+            document.getElementById("destination-modal").classList.add("hidden");
+            document.body.style.overflow = ""; // Restore scrolling
+        });
+
+        // Close modal when clicking outside the content
+        document.getElementById("destination-modal").addEventListener("click", (e) => {
+            if (e.target === document.getElementById("destination-modal")) {
+                document.getElementById("destination-modal").classList.add("hidden");
+                document.body.style.overflow = "";
+            }
+        });
+
+        function viewAllDestinations() {
+            // Create a full-page section if it doesn't exist
+            let allDestinationsSection = document.getElementById("all-destinations-section");
+
+            if (!allDestinationsSection) {
+                // Create the section if it doesn't exist
+                allDestinationsSection = document.createElement("section");
+                allDestinationsSection.id = "all-destinations-section";
+                allDestinationsSection.className = "py-24 bg-white";
+
+                // Insert it after the destinations section
+                const destinationsSection = document.getElementById("destinations");
+                destinationsSection.parentNode.insertBefore(allDestinationsSection, destinationsSection.nextSibling);
+            }
+
+            // Get destinations data
+            const destinations = {
+                santorini: {
+                    title: "Santorini, Greece",
+                    images: [
+                        "https://images.unsplash.com/photo-1526392060635-9d6019884377?q=80&w=1920&auto=format&fit=crop"
+                    ],
+                    description: "White-washed buildings, blue domes, and stunning sunsets over the Aegean Sea.",
+                    price: "$1,299",
+                    duration: "7 days"
+                },
+                kyoto: {
+                    title: "Kyoto, Japan",
+                    images: [
+                        "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=600&auto=format&fit=crop"
+                    ],
+                    description: "Ancient temples, beautiful gardens, and traditional Japanese culture.",
+                    price: "$1,549",
+                    duration: "9 days"
+                },
+                bali: {
+                    title: "Bali, Indonesia",
+                    images: [
+                        "https://images.unsplash.com/photo-1558005530-a7958896ec60?q=80&w=600&auto=format&fit=crop"
+                    ],
+                    description: "Tropical paradise with lush rice terraces, ancient temples, and pristine beaches.",
+                    price: "$1,199",
+                    duration: "8 days"
+                },
+                "machu-picchu": {
+                    title: "Machu Picchu, Peru",
+                    images: [
+                        "https://images.unsplash.com/photo-1587595431973-160d0d94add1?q=80&w=600&auto=format&fit=crop"
+                    ],
+                    description: "Ancient Incan citadel set high in the Andes Mountains, offering breathtaking views.",
+                    price: "$1,699",
+                    duration: "10 days"
+                },
+                iceland: {
+                    title: "Iceland",
+                    images: [
+                        "https://images.unsplash.com/photo-1504893524553-b855bce32c67?q=80&w=600&auto=format&fit=crop"
+                    ],
+                    description: "Land of fire and ice with dramatic landscapes, waterfalls, hot springs, and northern lights.",
+                    price: "$1,899",
+                    duration: "8 days"
+                },
+                "maldives": {
+                    title: "Maldives",
+                    images: [
+                        "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=600&auto=format&fit=crop"
+                    ],
+                    description: "Paradise islands with crystal clear waters, white sand beaches, and luxurious overwater bungalows.",
+                    price: "$2,299",
+                    duration: "7 days"
+                }
+            };
+
+            // Build content for the section
+            let content = `
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold text-gray-800 mb-4">All Destinations</h2>
+                        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                            Explore our complete collection of carefully selected destinations around the world.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            `;
+
+            for (const [id, dest] of Object.entries(destinations)) {
+                content += `
+                    <div class="destination-card bg-white rounded-xl overflow-hidden custom-shadow">
+                        <div class="relative h-64">
+                            <img src="${dest.images[0]}" alt="${dest.title}" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">${dest.title}</h3>
+                            <div class="flex items-center mb-3">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-600 ml-2">5.0</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">${dest.description}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary-blue font-bold text-xl">${dest.price}</span>
+                                <button
+                                    class="bg-primary-blue text-white px-4 py-2 rounded-lg hover:bg-secondary-blue transition duration-300 focus:outline-none cursor-pointer"
+                                    onclick="viewDestination('${id}')">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            content += `
+                    </div>
+                    
+                    <div class="mt-16 text-center">
+                        <p class="text-xl text-gray-600 mb-6">Don't see what you're looking for?</p>
+                        <a href="#contact" 
+                           class="bg-primary-blue text-white px-8 py-3 rounded-full hover:bg-secondary-blue transition duration-300 focus:outline-none transform hover:scale-105 cursor-pointer">
+                            Contact Our Travel Experts
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            // Update the section content
+            allDestinationsSection.innerHTML = content;
+
+            // Scroll to the section
+            allDestinationsSection.scrollIntoView({ behavior: 'smooth' });
+
+            // Add smooth scrolling to the dynamically created "Contact Our Travel Experts" link
+            const contactLink = allDestinationsSection.querySelector('a[href="#contact"]');
+            contactLink.addEventListener("click", function (e) {
+                e.preventDefault();
+                const contactSection = document.querySelector("#contact");
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        mobileMenuButton.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".slideshow-dot");
+
+        function showSlide(n) {
+            // Remove active class from all slides
+            slides.forEach((slide) => {
+                slide.classList.remove("active");
+            });
+
+            // Update dots
+            dots.forEach((dot) => {
+                dot.classList.remove("opacity-100");
+                dot.classList.add("opacity-50");
+            });
+
+            // Add active class to current slide with a slight delay
+            setTimeout(() => {
+                slides[n].classList.add("active");
+            }, 50);
+
+            // Update current dot
+            dots[n].classList.remove("opacity-50");
+            dots[n].classList.add("opacity-100");
+        }
+
+        function nextSlide() {
+            slideIndex++;
+            if (slideIndex >= slides.length) {
+                slideIndex = 0;
+            }
+            showSlide(slideIndex);
+        }
+
+        // Initialize slideshow
+        slides[0].classList.add("active");
+        dots[0].classList.add("opacity-100");
+
+        // Set up click events for dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener("click", () => {
+                slideIndex = index;
+                showSlide(slideIndex);
+            });
+        });
+
+        // Start automatic slideshow
+        setInterval(nextSlide, 5000);
+
+        // Enhanced smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener("click", function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute("href");
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains("hidden")) {
+                        mobileMenu.classList.add("hidden");
+                    }
+
+                    // Get the target's position
+                    const targetPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = targetPosition + window.pageYOffset - 80;
+
+                    // Smooth scroll to target
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth",
+                    });
+                }
+            });
+        });
+
+        // Initialize animations for the first visible elements
+        const heroElements = document.querySelectorAll("#home .slide-up");
+        setTimeout(() => {
+            heroElements.forEach(el => {
+                el.classList.add('in-view');
+            });
+        }, 300);
+
+        // Enhanced back to top button
+        const backToTopButton = document.getElementById("back-to-top");
+        window.addEventListener("scroll", () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove("opacity-0", "invisible");
+                backToTopButton.classList.add("opacity-100", "visible");
+            } else {
+                backToTopButton.classList.remove("opacity-100", "visible");
+                backToTopButton.classList.add("opacity-0", "invisible");
+            }
+        });
+
+        backToTopButton.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+            });
+        });
+
+        // Make form inputs more interactive
+        document.querySelectorAll('input, textarea, select').forEach(input => {
+            input.classList.add('form-input-animation');
+        });
+
+        // Intersection Observer for scroll animations
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -100px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function (entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('in-view');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        // Apply animations to elements when they come into view
+        document.addEventListener('DOMContentLoaded', function () {
+            // Animate elements on page load
+            document.querySelectorAll(".slide-up, .slide-in-left, .slide-in-right, .zoom-in").forEach(element => {
+                appearOnScroll.observe(element);
+            });
+
+            // Add staggered animations to cards and list items
+            document.querySelectorAll('.destination-card').forEach((card, index) => {
+                card.classList.add('slide-up');
+                card.style.transitionDelay = `${0.1 * index}s`;
+                appearOnScroll.observe(card);
+            });
+        });
+
+        // Newsletter subscription functionality
+        document.getElementById("newsletter-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const emailInput = document.getElementById("newsletter-email");
+            const successMsg = document.getElementById("newsletter-success");
+            const errorMsg = document.getElementById("newsletter-error");
+
+            // Simple email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailRegex.test(emailInput.value.trim())) {
+                // Hide error and show success
+                errorMsg.classList.add("hidden");
+
+                // Disable the button and change text to show loading
+                const submitBtn = document.getElementById("newsletter-submit");
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i>';
+
+                // Simulate API call with timeout
+                setTimeout(() => {
+                    // Show success message
+                    successMsg.classList.remove("hidden");
+
+                    // Reset form
+                    emailInput.value = "";
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMsg.classList.add("hidden");
+                    }, 5000);
+
+                    console.log("Newsletter subscription submitted!");
+                }, 1000);
+            } else {
+                // Show error message
+                successMsg.classList.add("hidden");
+                errorMsg.classList.remove("hidden");
+
+                // Hide error after 3 seconds
+                setTimeout(() => {
+                    errorMsg.classList.add("hidden");
+                }, 3000);
+            }
+        });
+
+        function bookTrip(button) {
+            // Replace the button with a success message
+            const successMessage = document.createElement("div");
+            successMessage.className = "bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative";
+            successMessage.innerHTML = `
+                <span class="block sm:inline">Booking confirmed!</span>
+                <span class="absolute top-0 bottom-0 right-0 px-4 py-3">
+                    <button onclick="closeBookingModal(this)" class="text-green-500 hover:text-green-700 focus:outline-none">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </span>
+            `;
+            button.parentNode.replaceChild(successMessage, button);
+        }
+
+        function closeBookingModal(button) {
+            // Close the booking modal
+            const modal = document.getElementById("destination-modal");
+            modal.classList.add("hidden");
+            document.body.style.overflow = ""; // Restore scrolling
+        }
+
+        function showQuickBooking() {
+            const modal = document.getElementById("quick-booking-modal");
+            const form = document.getElementById("quick-booking-form");
+            const success = document.getElementById("qb-success");
+
+            // Reset form and hide success message
+            form.reset();
+            form.classList.remove("hidden");
+            success.classList.add("hidden");
+
+            // Show modal
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden"; // Prevent scrolling
+
+            // Set minimum date to today for date input
+            const dateInput = document.getElementById("qb-date");
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, "0");
+            const dd = String(today.getDate()).padStart(2, "0");
+            dateInput.min = `${yyyy}-${mm}-${dd}`;
+        }
+
+        function closeQuickBooking() {
+            const modal = document.getElementById("quick-booking-modal");
+            modal.classList.add("hidden");
+            document.body.style.overflow = ""; // Restore scrolling
+        }
+
+        function submitQuickBooking() {
+            const form = document.getElementById("quick-booking-form");
+            const success = document.getElementById("qb-success");
+
+            // Simple form validation
+            const requiredFields = form.querySelectorAll("[required]");
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add("border-red-500");
+                    isValid = false;
+                } else {
+                    field.classList.remove("border-red-500");
+                }
+            });
+
+            if (isValid) {
+                // Hide form and show success message
+                form.classList.add("hidden");
+                success.classList.remove("hidden");
+
+                // In a real app, you would submit the form data to a server here
+                console.log("Booking submitted:", {
+                    name: document.getElementById("qb-name").value,
+                    email: document.getElementById("qb-email").value,
+                    destination: document.getElementById("qb-destination").value,
+                    travelers: document.getElementById("qb-travelers").value,
+                    date: document.getElementById("qb-date").value
+                });
+            }
+        }
+
+        // Add contact form submission handler
+        document.addEventListener('DOMContentLoaded', function () {
+            const inquiryForm = document.getElementById('inquiry-form');
+            const formSuccess = document.getElementById('form-success');
+
+            inquiryForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Validate required fields
+                const requiredFields = inquiryForm.querySelectorAll('[required]');
+                let isValid = true;
+
+                // Reset all error messages
+                document.querySelectorAll('.error-message').forEach(msg => {
+                    msg.classList.add('hidden');
+                });
+
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        // Show error message for this field
+                        const errorMsg = field.nextElementSibling;
+                        if (errorMsg && errorMsg.classList.contains('error-message')) {
+                            errorMsg.classList.remove('hidden');
+                        }
+                        field.classList.add('border-red-500');
+                    } else {
+                        field.classList.remove('border-red-500');
+                    }
+                });
+
+                // Additional email validation
+                const emailInput = document.getElementById('email');
+                if (emailInput.value && !validateEmail(emailInput.value)) {
+                    isValid = false;
+                    const errorMsg = emailInput.nextElementSibling;
+                    if (errorMsg && errorMsg.classList.contains('error-message')) {
+                        errorMsg.classList.remove('hidden');
+                    }
+                    emailInput.classList.add('border-red-500');
+                }
+
+                if (isValid) {
+                    // Disable submit button to prevent multiple submissions
+                    const submitBtn = document.getElementById('submit-btn');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Sending...';
+
+                    // Simulate form submission with a delay
+                    setTimeout(() => {
+                        // Hide form fields
+                        Array.from(inquiryForm.elements).forEach(element => {
+                            if (element !== submitBtn) {
+                                element.style.display = 'none';
+                            }
+                        });
+
+                        // Show success message
+                        formSuccess.classList.remove('hidden');
+                        submitBtn.style.display = 'none';
+
+                        // Log form data (in a real application, you would send this to a server)
+                        console.log('Form submitted:', {
+                            name: document.getElementById('name').value,
+                            email: document.getElementById('email').value,
+                            phone: document.getElementById('phone').value,
+                            destination: document.getElementById('destination').value,
+                            travelDate: document.getElementById('travel-date').value,
+                            message: document.getElementById('message').value
+                        });
+                    }, 1000);
+                }
+            });
+
+            // Email validation helper function
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+        });
+
+        // Add destination dropdown feedback
+        document.addEventListener('DOMContentLoaded', function () {
+            // Setup for contact form destination dropdown
+            const destinationDropdown = document.getElementById('destination');
+            if (destinationDropdown) {
+                destinationDropdown.addEventListener('change', function () {
+                    if (this.value) {
+                        // Create or update feedback message
+                        let feedbackEl = document.getElementById('destination-feedback');
+                        if (!feedbackEl) {
+                            feedbackEl = document.createElement('div');
+                            feedbackEl.id = 'destination-feedback';
+                            feedbackEl.className = 'mt-2 p-2 bg-blue-100 text-blue-700 rounded-md flex items-center';
+                            this.parentNode.appendChild(feedbackEl);
+                        }
+                        feedbackEl.innerHTML = '<i class="fas fa-info-circle mr-2"></i> Our ' + this.options[this.selectedIndex].text + ' packages are coming soon! Please contact us for more information.';
+
+                        // Reset dropdown after short delay
+                        setTimeout(() => {
+                            this.value = '';
+                        }, 100);
+                    }
+                });
+            }
+
+            // Setup for quick booking destination dropdown
+            const qbDestinationDropdown = document.getElementById('qb-destination');
+            if (qbDestinationDropdown) {
+                qbDestinationDropdown.addEventListener('change', function () {
+                    if (this.value) {
+                        // Create or update feedback message
+                        let feedbackEl = document.getElementById('qb-destination-feedback');
+                        if (!feedbackEl) {
+                            feedbackEl = document.createElement('div');
+                            feedbackEl.id = 'qb-destination-feedback';
+                            feedbackEl.className = 'mt-2 p-2 bg-blue-100 text-blue-700 rounded-md flex items-center';
+                            this.parentNode.appendChild(feedbackEl);
+                        }
+                        feedbackEl.innerHTML = '<i class="fas fa-info-circle mr-2"></i> Our ' + this.options[this.selectedIndex].text + ' packages are coming soon! Please contact us for more information.';
+
+                        // Reset dropdown after short delay
+                        setTimeout(() => {
+                            this.value = '';
+                        }, 100);
+                    }
+                });
+            }
+        });
+
+        function showComingSoon(region) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300 flex items-center';
+            notification.style.opacity = '0';
+
+            // Add content
+            notification.innerHTML = `
+                <i class="fas fa-info-circle mr-2"></i>
+                <span>${region} destinations coming soon! Stay tuned for exciting new adventures.</span>
+            `;
+
+            // Add to document
+            document.body.appendChild(notification);
+
+            // Animate in
+            setTimeout(() => {
+                notification.style.opacity = '1';
+            }, 10);
+
+            // Remove after delay
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
